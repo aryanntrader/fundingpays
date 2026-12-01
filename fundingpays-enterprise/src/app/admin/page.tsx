@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { requireAdmin } from "@/lib/auth";
+import { db } from "@/lib/db";
+export const dynamic="force-dynamic";
+export default async function Admin(){let admin;try{admin=await requireAdmin()}catch{redirect("/login")}
+const [users,orders,plans,payouts]=await Promise.all([db.user.count(),db.order.count(),db.challengePlan.count(),db.payoutRequest.count()]);
+const recent=await db.order.findMany({include:{user:true,plan:true},orderBy:{createdAt:"desc"},take:12});
+return <div className="wrap"><header className="header"><Link className="brand" href="/">FUNDING<span>PAYS</span> ADMIN</Link><nav><span>{admin.email}</span><Link href="/api/auth/logout">Logout</Link></nav></header><main className="section"><span className="pill">ADMIN CONSOLE</span><h1 style={{fontSize:40,letterSpacing:-1}}>Business overview</h1><div className="statgrid"><div className="stat"><small>Customers</small><strong>{users}</strong></div><div className="stat"><small>Orders</small><strong>{orders}</strong></div><div className="stat"><small>Challenge plans</small><strong>{plans}</strong></div><div className="stat"><small>Payout requests</small><strong>{payouts}</strong></div></div><section className="section"><h2>Recent orders</h2><div className="card">{recent.length===0?<p className="muted">No orders.</p>:recent.map(o=><div className="listrow" key={o.id}><span>{o.user.email} · {o.plan.name}</span><b>{o.status} · ₹{o.amountInr.toLocaleString("en-IN")}</b></div>)}</div></section><section className="section"><h2>Administration API</h2><p className="muted">Manage plans, coupons, payout reviews and challenge status through protected admin endpoints. Add a dedicated management UI before public launch.</p><div className="notice">Admin access must be granted manually using the documented seed/bootstrap process. Do not expose admin credentials or API keys in the browser.</div></section></main></div>}

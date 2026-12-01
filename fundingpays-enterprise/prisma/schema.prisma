@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ChallengeStatus {
+  PENDING
+  ACTIVE
+  PASSED
+  FAILED
+  BREACHED
+}
+
+enum PaymentProvider {
+  RAZORPAY
+  MANUAL
+}
+
+enum PayoutStatus {
+  REQUESTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  PAID
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  email        String      @unique
+  passwordHash String
+  role         UserRole    @default(CUSTOMER)
+  isActive     Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  orders       Order[]
+  challenges   Challenge[]
+  payouts      PayoutRequest[]
+}
+
+model ChallengePlan {
+  id               String   @id @default(cuid())
+  name             String
+  accountSizeUsd   Int
+  priceInr         Int
+  model            String   @default("2-Step")
+  profitTargetPct  Float    @default(8)
+  maxDailyLossPct  Float    @default(5)
+  maxOverallLossPct Float   @default(10)
+  minTradingDays   Int      @default(5)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  orders           Order[]
+}
+
+model Coupon {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  discountPct Int
+  maxUses     Int?
+  usedCount   Int      @default(0)
+  expiresAt   DateTime?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id                String          @id @default(cuid())
+  userId            String
+  planId            String
+  status            OrderStatus     @default(PENDING)
+  provider          PaymentProvider @default(RAZORPAY)
+  amountInr         Int
+  discountInr       Int             @default(0)
+  couponCode        String?
+  providerOrderId   String?         @unique
+  providerPaymentId String?         @unique
+  createdAt         DateTime        @default(now())
+  paidAt            DateTime?
+  user              User            @relation(fields: [userId], references: [id])
+  plan              ChallengePlan   @relation(fields: [planId], references: [id])
+  challenge         Challenge?
+}
+
+model Challenge {
+  id                 String          @id @default(cuid())
+  userId             String
+  orderId            String          @unique
+  status             ChallengeStatus @default(PENDING)
+  accountSizeUsd     Int
+  tradingPlatform    String          @default("MT5")
+  mt5Login           String?
+  mt5Server          String?
+  currentBalanceUsd  Float?
+  equityUsd          Float?
+  profitPct          Float           @default(0)
+  dailyDrawdownPct   Float           @default(0)
+  overallDrawdownPct Float           @default(0)
+  tradingDays        Int             @default(0)
+  lastSyncedAt       DateTime?
+  createdAt          DateTime        @default(now())
+  user               User            @relation(fields: [userId], references: [id])
+  order              Order           @relation(fields: [orderId], references: [id])
+}
+
+model PayoutRequest {
+  id          String       @id @default(cuid())
+  userId      String
+  challengeId String?
+  amountInr   Int
+  status      PayoutStatus @default(REQUESTED)
+  note        String?
+  createdAt   DateTime     @default(now())
+  reviewedAt  DateTime?
+  user        User         @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+}
