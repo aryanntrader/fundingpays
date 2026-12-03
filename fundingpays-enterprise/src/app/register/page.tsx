@@ -21,7 +21,7 @@ export default function Register() {
    <div className="register-glow" aria-hidden="true"/>
    <div className="register-wrap">
      <div className="register-card">
-       <Link className="brand register-brand" href="/"><span className="register-logo">FP</span><span>FUNDING<em>PAYS</em></span></Link>
+       <Link className="brand register-brand" href="/"><span className="register-logo" aria-label="Fundingpays crown logo"><svg viewBox="0 0 52 52" role="img" aria-hidden="true"><path d="M7 17 17 25 25.8 9 35 25 45 17 41 39H11L7 17Z" fill="#173d25" stroke="#9be36e" strokeWidth="2" strokeLinejoin="round"/><path d="M12 43H40" stroke="#173d25" strokeWidth="3" strokeLinecap="round"/><circle cx="7" cy="15" r="3" fill="#9be36e"/><circle cx="26" cy="7" r="3" fill="#9be36e"/><circle cx="45" cy="15" r="3" fill="#9be36e"/></svg></span><span>FUNDING<em>PAYS</em></span></Link>
        <p className="eyebrow">TRADER ACCESS</p>
        <h1 className="register-title">Create your account</h1>
        <p className="register-subtitle">Set up your Fundingpays profile to continue with your selected challenge.</p>
