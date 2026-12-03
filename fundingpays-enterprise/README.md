@@ -57,10 +57,10 @@ The seed inserts sample plans as **inactive** intentionally. Do not sell them as
 Example request body:
 ```json
 {
-  "name": "2-Step $10K",
+  "name": "One-Step $10K",
   "accountSizeUsd": 10000,
   "priceInr": 8999,
-  "model": "2-Step",
+  "model": "One-Step",
   "profitTargetPct": 8,
   "maxDailyLossPct": 5,
   "maxOverallLossPct": 10,
