@@ -137,3 +137,40 @@
 :root:not([data-theme="dark"]) .panel .muted{color:#657568}
 :root:not([data-theme="dark"]) .panel .muted a{color:#247a40}
 :root:not([data-theme="dark"]) .error{color:#b42318}
+
+
+/* Requested visual refinements: no full-page falling money; hero-only floating cash */
+.money-rain,.money-note,.money-symbol{display:none!important;animation:none!important}
+.hero{position:relative;isolation:isolate}
+.hero-content{position:relative;z-index:2}
+.floating-cash{position:absolute;z-index:1;left:61%;top:50%;width:390px;height:270px;transform:translate(-50%,-50%);pointer-events:none;perspective:900px}
+.cash-stack{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:22px;width:164px;height:78px;padding:12px 18px;border-radius:8px;border:1px solid #8bd36b;background:repeating-linear-gradient(0deg,#d5efc9 0 5px,#b7d9a9 5px 7px);box-shadow:0 16px 32px #244a2b28,inset 0 0 0 4px #eff9e9;color:#2b7040;transform-style:preserve-3d}
+.cash-stack:before,.cash-stack:after{content:"";position:absolute;left:7px;right:7px;height:5px;background:#a8cc99;border:1px solid #8dbd80;border-radius:3px}.cash-stack:before{top:5px}.cash-stack:after{bottom:5px}
+.cash-stack b{font:800 45px Georgia,serif;line-height:1}.cash-stack i{font:800 9px 'DM Sans';font-style:normal;letter-spacing:1.2px}
+.cash-stack-one{left:104px;top:22px;animation:cashFloatOne 7s ease-in-out infinite}
+.cash-stack-two{left:34px;top:102px;transform:rotate(-13deg);animation:cashFloatTwo 8s ease-in-out infinite}
+.cash-stack-three{left:185px;top:110px;transform:rotate(12deg);animation:cashFloatThree 9s ease-in-out infinite}
+.cash-stack-four{left:112px;top:177px;transform:rotate(-5deg) scale(.88);animation:cashFloatFour 8.5s ease-in-out infinite}
+@keyframes cashFloatOne{0%,100%{transform:translate3d(0,0,0) rotate(7deg)}50%{transform:translate3d(0,-13px,18px) rotate(11deg)}}
+@keyframes cashFloatTwo{0%,100%{transform:translate3d(0,0,0) rotate(-13deg)}50%{transform:translate3d(-7px,-10px,12px) rotate(-8deg)}}
+@keyframes cashFloatThree{0%,100%{transform:translate3d(0,0,0) rotate(12deg)}50%{transform:translate3d(8px,-12px,16px) rotate(7deg)}}
+@keyframes cashFloatFour{0%,100%{transform:translate3d(0,0,0) rotate(-5deg) scale(.88)}50%{transform:translate3d(0,-14px,10px) rotate(1deg) scale(.9)}}
+.account-select{padding:18px;min-height:0;display:flex;flex-direction:column;gap:0}
+.account-choice{width:100%;padding:4px 4px 0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;flex:1}
+.card-proceed{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:17px;width:100%;min-height:44px}
+.steps-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.step-card{min-height:270px}
+:root:not([data-theme="dark"]) .closing{background:linear-gradient(110deg,#f1f8f2,#e8f4ea 70%,#f7fbf7);color:#1e3526;border-color:#cfe0d2}
+:root:not([data-theme="dark"]) .closing h2,:root:not([data-theme="dark"]) .closing h2 em{color:#203b29}
+:root:not([data-theme="dark"]) .closing>div>p:last-child{color:#52695a}
+:root:not([data-theme="dark"]) .notice{background:#f0f6f1;color:#405748;border-color:#cbdccc}
+:root:not([data-theme="dark"]) .notice b{color:#173d25}
+:root:not([data-theme="dark"]) .footer{color:#4d6253;border-color:#cfddcf}
+:root:not([data-theme="dark"]) .footer-brand{color:#1b3825}
+:root:not([data-theme="dark"]) .footer-brand span{color:#237d42}
+:root:not([data-theme="dark"]) .footer a{color:#3c5945}
+:root:not([data-theme="dark"]) .footer a:hover{color:#176d34}
+:root:not([data-theme="dark"]) .cash-stack{box-shadow:0 16px 32px #244a2b18,inset 0 0 0 4px #eff9e9}
+@media(max-width:900px){.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.floating-cash{left:70%;opacity:.62}}
+@media(max-width:560px){.steps-grid{grid-template-columns:1fr}.floating-cash{left:72%;top:57%;transform:translate(-50%,-50%) scale(.68);opacity:.25}.step-card{min-height:210px}.account-select{min-height:0}.card-proceed{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.cash-stack{animation:none!important}}

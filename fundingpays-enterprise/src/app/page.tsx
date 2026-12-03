@@ -16,16 +16,6 @@ export default async function Home() {
 
   return (
     <div className="site-shell">
-      <div className="money-rain" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, i) => (
-          <span className={`money-note money-note-${i + 1}`} key={i}>
-            <i>$</i><b>USD</b><small>100</small>
-          </span>
-        ))}
-        <span className="money-symbol money-symbol-one">$</span>
-        <span className="money-symbol money-symbol-two">$</span>
-        <span className="money-symbol money-symbol-three">$</span>
-      </div>
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
       <Header />
@@ -45,7 +35,12 @@ export default async function Home() {
               <span><i>✓</i> Trader-focused experience</span>
             </div>
           </div>
-          <div className="hero-finance-glow" aria-hidden="true"><span>$</span><i>USD</i><b>CAPITAL</b></div>
+          <div className="floating-cash" aria-hidden="true">
+            <span className="cash-stack cash-stack-one"><b>$</b><i>100 USD</i></span>
+            <span className="cash-stack cash-stack-two"><b>$</b><i>100 USD</i></span>
+            <span className="cash-stack cash-stack-three"><b>$</b><i>100 USD</i></span>
+            <span className="cash-stack cash-stack-four"><b>$</b><i>100 USD</i></span>
+          </div>
         </section>
 
         <section className="ticker" aria-label="Fundingpays values">
@@ -72,6 +67,8 @@ export default async function Home() {
               <article className="step-card"><span className="step-no">01</span><div className="step-icon">↗</div><h3>Choose your account</h3><p>Select your preferred simulated account size and review the One-Step objectives, limits and terms before purchase.</p><span className="step-line" /></article>
               <article className="step-card"><span className="step-no">02</span><div className="step-icon">⌁</div><h3>Complete the One-Step challenge</h3><p>Reach the 10% profit target while respecting the 4% daily loss limit and 6% maximum overall loss.</p><span className="step-line" /></article>
               <article className="step-card"><span className="step-no">03</span><div className="step-icon">✳</div><h3>Pass the review</h3><p>After meeting the objectives, your results go through verification under the published Fundingpays rules.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-no">04</span><div className="step-icon">♛</div><h3>Get your real money trading account</h3><p>After passing the review, receive your account allocation under the applicable Fundingpays agreement.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-no">05</span><div className="step-icon">$</div><h3>Stay disciplined and receive payouts</h3><p>Follow the trading rules, manage risk carefully and request payouts according to the published payout schedule.</p><span className="step-line" /></article>
             </div>
           </div>
         </section>
