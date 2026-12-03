@@ -46,28 +46,25 @@ export default function ChallengeConfigurator({ planIds = {} }: { planIds?: Reco
           const active = selected === size;
           const price = size / 1000 * 15;
           return (
-            <button
-              type="button"
-              key={size}
-              className={`account-card account-select ${active ? "is-selected" : ""}`}
-              onClick={() => setSelected(size)}
-              aria-pressed={active}
-            >
+            <div className={`account-card account-select ${active ? "is-selected" : ""}`} key={size}>
               {index === 2 && <span className="popular">MOST CHOSEN</span>}
-              <span className="account-label">ONE-STEP CHALLENGE</span>
-              <span className="account-size">${size.toLocaleString("en-US")}</span>
-              <span className="account-price">{money(price)} <small>one-time fee</small></span>
-              <span className="card-rule" />
-              <span className="account-metrics">
-                <span><small>Profit target</small><b>10%</b></span>
-                <span><small>Daily loss limit</small><b>4%</b></span>
-                <span><small>Max overall loss</small><b>6%</b></span>
-                <span><small>Minimum trading days</small><b>3 days</b></span>
-                <span><small>Evaluation</small><b>One step</b></span>
-                <span><small>Account type</small><b>Simulated</b></span>
-              </span>
-              <span className="select-indicator">{active ? "✓ SELECTED" : "SELECT ACCOUNT"}</span>
-            </button>
+              <button type="button" className="account-choice" onClick={() => setSelected(size)} aria-pressed={active}>
+                <span className="account-label">ONE-STEP CHALLENGE</span>
+                <span className="account-size">${size.toLocaleString("en-US")}</span>
+                <span className="account-price">{money(price)} <small>one-time fee</small></span>
+                <span className="card-rule" />
+                <span className="account-metrics">
+                  <span><small>Profit target</small><b>10%</b></span>
+                  <span><small>Daily loss limit</small><b>4%</b></span>
+                  <span><small>Max overall loss</small><b>6%</b></span>
+                  <span><small>Minimum trading days</small><b>3 days</b></span>
+                  <span><small>Evaluation</small><b>One step</b></span>
+                  <span><small>Account type</small><b>Simulated</b></span>
+                </span>
+                <span className="select-indicator">{active ? "✓ SELECTED" : "SELECT ACCOUNT"}</span>
+              </button>
+              {active && <a className="btn primary card-proceed" href="#checkout-panel">PROCEED <span>↗</span></a>}
+            </div>
           );
         })}
       </div>

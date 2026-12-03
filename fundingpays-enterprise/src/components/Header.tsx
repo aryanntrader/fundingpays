@@ -5,12 +5,11 @@ import { useState } from "react";
 
 function FundingpaysMark() {
   return (
-    <svg className="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Fundingpays logo">
-      <defs><linearGradient id="fp-mark-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d5ff9a"/><stop offset="1" stopColor="#8edb43"/></linearGradient></defs>
-      <path d="M24 2.8 43 10v13.2c0 11.2-7.4 18.4-19 22C12.4 41.6 5 34.4 5 23.2V10L24 2.8Z" fill="url(#fp-mark-gradient)"/>
-      <path d="M13 31V16h9.5c4.4 0 7.1 2.2 7.1 6s-2.7 6-7.1 6h-4v3H13Zm5.5-7.5h4c1.1 0 1.7-.5 1.7-1.5s-.6-1.5-1.7-1.5h-4v3Z" fill="#09130b"/>
-      <path d="m29 31 5.5-15H40l-6 15h-5Z" fill="#09130b"/>
-      <path d="m29 35 5-4" stroke="#09130b" strokeWidth="2.2" strokeLinecap="round"/>
+    <svg className="brand-mark" viewBox="0 0 52 52" role="img" aria-label="Fundingpays crown logo">
+      <defs><linearGradient id="fp-crown-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d9ffad"/><stop offset="1" stopColor="#72c94a"/></linearGradient></defs>
+      <path d="M7 17 17 25 25.8 9 35 25 45 17 41 39H11L7 17Z" fill="url(#fp-crown-gradient)" stroke="#39884b" strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d="M12 43H40" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+      <circle cx="7" cy="15" r="3" fill="#9be36e"/><circle cx="26" cy="7" r="3" fill="#9be36e"/><circle cx="45" cy="15" r="3" fill="#9be36e"/>
     </svg>
   );
 }
