@@ -59,11 +59,11 @@ model ChallengePlan {
   name             String
   accountSizeUsd   Int
   priceInr         Int
-  model            String   @default("2-Step")
-  profitTargetPct  Float    @default(8)
-  maxDailyLossPct  Float    @default(5)
-  maxOverallLossPct Float   @default(10)
-  minTradingDays   Int      @default(5)
+  model            String   @default("One-Step")
+  profitTargetPct  Float    @default(10)
+  maxDailyLossPct  Float    @default(4)
+  maxOverallLossPct Float   @default(6)
+  minTradingDays   Int      @default(3)
   isActive         Boolean  @default(true)
   createdAt        DateTime @default(now())
   orders           Order[]

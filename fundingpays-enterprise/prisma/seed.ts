@@ -3,11 +3,11 @@ import bcrypt from "bcryptjs";
 const db=new PrismaClient();
 async function main(){
   const plans=[
-    {name:"Starter 2-Step",accountSizeUsd:5000,priceInr:4999,model:"2-Step",profitTargetPct:8,maxDailyLossPct:5,maxOverallLossPct:10,minTradingDays:5},
-    {name:"Growth 2-Step",accountSizeUsd:10000,priceInr:8999,model:"2-Step",profitTargetPct:8,maxDailyLossPct:5,maxOverallLossPct:10,minTradingDays:5},
-    {name:"Pro 2-Step",accountSizeUsd:25000,priceInr:18999,model:"2-Step",profitTargetPct:8,maxDailyLossPct:5,maxOverallLossPct:10,minTradingDays:5},
-    {name:"Elite 2-Step",accountSizeUsd:50000,priceInr:34999,model:"2-Step",profitTargetPct:8,maxDailyLossPct:5,maxOverallLossPct:10,minTradingDays:5},
-    {name:"Prime 2-Step",accountSizeUsd:100000,priceInr:64999,model:"2-Step",profitTargetPct:8,maxDailyLossPct:5,maxOverallLossPct:10,minTradingDays:5}
+    {name:"Starter One-Step",accountSizeUsd:5000,priceInr:4999,model:"One-Step",profitTargetPct:10,maxDailyLossPct:4,maxOverallLossPct:6,minTradingDays:3},
+    {name:"Growth One-Step",accountSizeUsd:10000,priceInr:8999,model:"One-Step",profitTargetPct:10,maxDailyLossPct:4,maxOverallLossPct:6,minTradingDays:3},
+    {name:"Pro One-Step",accountSizeUsd:25000,priceInr:18999,model:"One-Step",profitTargetPct:10,maxDailyLossPct:4,maxOverallLossPct:6,minTradingDays:3},
+    {name:"Elite One-Step",accountSizeUsd:50000,priceInr:34999,model:"One-Step",profitTargetPct:10,maxDailyLossPct:4,maxOverallLossPct:6,minTradingDays:3},
+    {name:"Prime One-Step",accountSizeUsd:100000,priceInr:64999,model:"One-Step",profitTargetPct:10,maxDailyLossPct:4,maxOverallLossPct:6,minTradingDays:3}
   ];
   for(const p of plans) await db.challengePlan.upsert({where:{id:"seed-"+p.accountSizeUsd},update:{...p,isActive:false},create:{id:"seed-"+p.accountSizeUsd,...p,isActive:false}});
   const adminEmail=process.env.ADMIN_EMAIL;
