@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 const ACCOUNTS = [1000, 5000, 10000, 25000, 50000, 100000];
@@ -14,6 +14,11 @@ export default function ChallengeConfigurator({ planIds = {} }: { planIds?: Reco
   const [coupon, setCoupon] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
   const [refund, setRefund] = useState(false);
+  const checkoutRef = useRef<HTMLElement | null>(null);
+
+  function goToCheckout() {
+    checkoutRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   const base = selected / 1000 * 15;
   const discountPct = COUPONS[coupon] || 0;
@@ -63,13 +68,13 @@ export default function ChallengeConfigurator({ planIds = {} }: { planIds?: Reco
                 </span>
                 <span className="select-indicator">{active ? "✓ SELECTED" : "SELECT ACCOUNT"}</span>
               </button>
-              {active && <a className="btn primary card-proceed" href="#checkout-panel">PROCEED <span>↗</span></a>}
+              {active && <button className="btn primary card-proceed" type="button" onClick={goToCheckout}>PROCEED <span>↗</span></button>}
             </div>
           );
         })}
       </div>
 
-      <section className="checkout-panel" aria-label="Challenge price calculator">
+      <section className="checkout-panel" id="checkout-panel" ref={checkoutRef} aria-label="Challenge price calculator" tabIndex={-1}>
         <div className="checkout-intro">
           <p className="eyebrow">YOUR SELECTED CHALLENGE</p>
           <h3>${selected.toLocaleString("en-US")} <span>One-Step Challenge</span></h3>
