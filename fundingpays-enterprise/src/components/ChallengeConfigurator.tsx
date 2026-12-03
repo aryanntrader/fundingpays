@@ -54,17 +54,17 @@ export default function ChallengeConfigurator({ planIds = {} }: { planIds?: Reco
               aria-pressed={active}
             >
               {index === 2 && <span className="popular">MOST CHOSEN</span>}
-              <span className="account-label">2-STEP STANDARD CHALLENGE</span>
+              <span className="account-label">ONE-STEP CHALLENGE</span>
               <span className="account-size">${size.toLocaleString("en-US")}</span>
               <span className="account-price">{money(price)} <small>one-time fee</small></span>
               <span className="card-rule" />
               <span className="account-metrics">
-                <span><small>Phase 1 target</small><b>8%</b></span>
-                <span><small>Phase 2 target</small><b>5%</b></span>
-                <span><small>Daily loss limit</small><b>5%</b></span>
-                <span><small>Max overall loss</small><b>10%</b></span>
-                <span><small>Minimum trading days</small><b>3 / phase</b></span>
-                <span><small>Evaluation</small><b>2 phases</b></span>
+                <span><small>Profit target</small><b>10%</b></span>
+                <span><small>Daily loss limit</small><b>4%</b></span>
+                <span><small>Max overall loss</small><b>6%</b></span>
+                <span><small>Minimum trading days</small><b>3 days</b></span>
+                <span><small>Evaluation</small><b>One step</b></span>
+                <span><small>Account type</small><b>Simulated</b></span>
               </span>
               <span className="select-indicator">{active ? "✓ SELECTED" : "SELECT ACCOUNT"}</span>
             </button>
@@ -75,7 +75,7 @@ export default function ChallengeConfigurator({ planIds = {} }: { planIds?: Reco
       <section className="checkout-panel" aria-label="Challenge price calculator">
         <div className="checkout-intro">
           <p className="eyebrow">YOUR SELECTED CHALLENGE</p>
-          <h3>${selected.toLocaleString("en-US")} <span>2-Step Standard</span></h3>
+          <h3>${selected.toLocaleString("en-US")} <span>One-Step Challenge</span></h3>
           <p>Choose a coupon and review your total before continuing.</p>
           <label className="refund-option">
             <input type="checkbox" checked={refund} onChange={(event) => setRefund(event.target.checked)} />

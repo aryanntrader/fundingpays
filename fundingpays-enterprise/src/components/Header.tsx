@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 
 function FundingpaysMark() {
   return (
@@ -13,13 +16,19 @@ function FundingpaysMark() {
 }
 
 export default function Header() {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  function toggleTheme() {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    setTheme(nextTheme);
+  }
   return (
     <header className="header wrap">
       <Link className="brand" href="/" aria-label="Fundingpays home">
         <FundingpaysMark />
         <span>FUNDING<em>PAYS</em></span>
       </Link>
-      <nav><a href="/#accounts">Accounts</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a><Link href="/login">Login</Link><Link className="navbtn" href="/register">GET STARTED <span>↗</span></Link></nav>
+      <div className="header-actions"><nav><a href="/#accounts">Accounts</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a><Link href="/login">Login</Link><Link className="navbtn" href="/register">GET STARTED <span>↗</span></Link></nav><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}><span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span><small>{theme === "light" ? "DARK" : "LIGHT"}</small></button></div>
     </header>
   );
 }
