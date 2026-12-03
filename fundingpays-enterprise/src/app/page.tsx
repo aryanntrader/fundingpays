@@ -1,27 +1,36 @@
 import Link from "next/link";
 import Header from "@/components/Header";
+import ChallengeConfigurator from "@/components/ChallengeConfigurator";
 import { db } from "@/lib/db";
-import { inr } from "@/lib/money";
 
 export const dynamic = "force-dynamic";
-
-const previewSizes = [1000, 5000, 10000, 25000, 50000, 100000];
 
 export default async function Home() {
   const plans = await db.challengePlan.findMany({
     where: { isActive: true },
+    select: { id: true, accountSizeUsd: true },
     orderBy: { accountSizeUsd: "asc" },
   }).catch(() => []);
 
+  const planIds = Object.fromEntries(plans.map((plan) => [plan.accountSizeUsd, plan.id]));
+
   return (
     <div className="site-shell">
+      <div className="money-rain" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, i) => (
+          <span className={`money-note money-note-${i + 1}`} key={i}>
+            <i>$</i><b>USD</b><small>100</small>
+          </span>
+        ))}
+        <span className="money-symbol money-symbol-one">$</span>
+        <span className="money-symbol money-symbol-two">$</span>
+        <span className="money-symbol money-symbol-three">$</span>
+      </div>
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
       <Header />
       <main>
         <section className="hero wrap">
-          <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-          <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
           <div className="hero-content">
             <div className="tag"><span className="live-dot" /> 100% REFUNDABLE TRADING CHALLENGES</div>
             <h1>YOUR SKILL.<br /><em>OUR CAPITAL.</em></h1>
@@ -32,20 +41,11 @@ export default async function Home() {
             </div>
             <div className="hero-proof">
               <span><i>✓</i> Clear account sizes</span>
-              <span><i>✓</i> Transparent challenge details</span>
+              <span><i>✓</i> Transparent challenge objectives</span>
               <span><i>✓</i> Trader-focused experience</span>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-ring ring-one" />
-            <div className="art-ring ring-two" />
-            <div className="art-core"><span>FP</span></div>
-            <div className="art-orbit orbit-top"><i /></div>
-            <div className="art-orbit orbit-bottom"><i /></div>
-            <div className="art-caption caption-left"><span>01</span> DISCIPLINE</div>
-            <div className="art-caption caption-right"><span>02</span> CONSISTENCY</div>
-            <div className="art-sweep" />
-          </div>
+          <div className="hero-finance-glow" aria-hidden="true"><span>$</span><i>USD</i><b>CAPITAL</b></div>
         </section>
 
         <section className="ticker" aria-label="Fundingpays values">
@@ -57,54 +57,21 @@ export default async function Home() {
         <section className="section wrap" id="accounts">
           <div className="section-heading">
             <div><p className="eyebrow">FIND YOUR STARTING POINT</p><h2>Choose your <em>challenge account.</em></h2></div>
-            <p>Select an account size that matches your trading goals. Review the objectives and rules before you begin.</p>
+            <p>Pick your capital size, apply a coupon and see your full price breakdown instantly.</p>
           </div>
-          <div className="account-grid">
-            {plans.length ? plans.map((p, i) => (
-              <article className={`account-card ${i === 1 ? "featured" : ""}`} key={p.id}>
-                {i === 1 && <div className="popular">POPULAR CHOICE</div>}
-                <div className="account-label">{p.model} CHALLENGE</div>
-                <div className="account-size">${p.accountSizeUsd.toLocaleString("en-US")}</div>
-                <div className="account-price">{inr(p.priceInr)} <small>one-time fee</small></div>
-                <div className="card-rule" />
-                <div className="account-metrics">
-                  <div><span>Profit target</span><b>{p.profitTargetPct}%</b></div>
-                  <div><span>Daily loss limit</span><b>{p.maxDailyLossPct}%</b></div>
-                  <div><span>Max loss</span><b>{p.maxOverallLossPct}%</b></div>
-                  <div><span>Min. trading days</span><b>{p.minTradingDays}</b></div>
-                </div>
-                <Link className="btn card-btn" href={`/register?plan=${p.id}`}>CHOOSE ACCOUNT <span>↗</span></Link>
-              </article>
-            )) : previewSizes.map((size, i) => (
-              <article className={`account-card preview-card ${i === 2 ? "featured" : ""}`} key={size}>
-                {i === 2 && <div className="popular">POPULAR CHOICE</div>}
-                <div className="account-label">CHALLENGE ACCOUNT</div>
-                <div className="account-size">${size.toLocaleString("en-US")}</div>
-                <div className="account-price pending-price">Pricing announced soon</div>
-                <div className="card-rule" />
-                <div className="account-metrics">
-                  <div><span>Account type</span><b>Challenge</b></div>
-                  <div><span>Trading mode</span><b>To be confirmed</b></div>
-                  <div><span>Objectives</span><b>Published soon</b></div>
-                  <div><span>Rules</span><b>Before launch</b></div>
-                </div>
-                <Link className="btn card-btn" href="/register">GET STARTED <span>↗</span></Link>
-              </article>
-            ))}
-          </div>
-          {!plans.length && <p className="setup-note">These are account-size previews. Official fees, trading objectives and refund conditions will appear when the Fundingpays team activates the approved plans.</p>}
+          <ChallengeConfigurator planIds={planIds} />
         </section>
 
         <section className="section how-section" id="how">
           <div className="wrap">
             <div className="section-heading">
               <div><p className="eyebrow">THE PROCESS</p><h2>How it <em>works.</em></h2></div>
-              <p>A clear path from choosing your account to demonstrating consistent trading discipline.</p>
+              <p>A two-phase evaluation designed around clear profit targets and risk limits.</p>
             </div>
             <div className="steps-grid">
-              <article className="step-card"><span className="step-no">01</span><div className="step-icon">↗</div><h3>Choose your account</h3><p>Start with an account size that matches your trading goals and review the published challenge objectives.</p><span className="step-line" /></article>
-              <article className="step-card"><span className="step-no">02</span><div className="step-icon">⌁</div><h3>Follow the objectives</h3><p>Trade in the designated environment while respecting the challenge rules and risk limits.</p><span className="step-line" /></article>
-              <article className="step-card"><span className="step-no">03</span><div className="step-icon">✳</div><h3>Show your discipline</h3><p>Your performance is reviewed against the published objectives, verification checks and account terms.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-no">01</span><div className="step-icon">↗</div><h3>Choose your account</h3><p>Select your preferred simulated account size and review the two-phase objectives, limits and terms before purchase.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-no">02</span><div className="step-icon">⌁</div><h3>Complete both phases</h3><p>Reach the 8% Phase 1 and 5% Phase 2 profit targets while respecting the daily and overall loss limits.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-no">03</span><div className="step-icon">✳</div><h3>Pass the review</h3><p>After meeting the objectives, your results go through verification under the published Fundingpays rules.</p><span className="step-line" /></article>
             </div>
           </div>
         </section>
@@ -112,13 +79,13 @@ export default async function Home() {
         <section className="section wrap" id="faq">
           <div className="section-heading">
             <div><p className="eyebrow">GOOD TO KNOW</p><h2>Frequently asked <em>questions.</em></h2></div>
-            <p>Clear information helps you understand the challenge before you get started.</p>
+            <p>Review the important details before selecting a challenge.</p>
           </div>
           <div className="faq-grid">
-            <details className="faq-item" open><summary>Are challenge accounts live or simulated?<span>＋</span></summary><p>The trading environment will be identified in the official account terms before purchase. Please review those terms for the specific challenge.</p></details>
-            <details className="faq-item"><summary>Is passing a challenge or receiving a payout guaranteed?<span>＋</span></summary><p>No. Passing, account progression and any reward are subject to the published objectives, verification and applicable agreement.</p></details>
-            <details className="faq-item"><summary>How does the refund policy work?<span>＋</span></summary><p>Refund eligibility, timing, exclusions and process must be set out in the official refund policy. Review the complete terms before purchase.</p></details>
-            <details className="faq-item"><summary>When will my trading dashboard be available?<span>＋</span></summary><p>Your dashboard is available after registration. Live trading metrics require a supported and authorized trading-platform integration.</p></details>
+            <details className="faq-item" open><summary>How does the 2-Step Standard challenge work?<span>＋</span></summary><p>It has two evaluation phases. The displayed objectives are an 8% profit target in Phase 1 and 5% in Phase 2, with a 5% daily loss limit, 10% maximum overall loss and at least 3 trading days per phase.</p></details>
+            <details className="faq-item"><summary>Are these live trading accounts?<span>＋</span></summary><p>Challenge accounts are simulated evaluation accounts. Any later account allocation and reward arrangement must be described in the official Fundingpays terms.</p></details>
+            <details className="faq-item"><summary>How do the coupon codes work?<span>＋</span></summary><p>FUND35 displays a 35% discount and FUND50 displays a 50% discount in the price calculator. Coupon validation and redemption must be connected to the secure checkout service before launch.</p></details>
+            <details className="faq-item"><summary>What does Refund If Unsuccessful mean?<span>＋</span></summary><p>If offered, this option must be governed by a published refund policy explaining eligibility, evidence, claim deadlines, exclusions and processing time. The checkbox preview alone does not issue a refund.</p></details>
           </div>
         </section>
 
@@ -126,7 +93,7 @@ export default async function Home() {
           <div><p className="eyebrow">YOUR NEXT MOVE STARTS HERE</p><h2>Ready to prove <em>your edge?</em></h2><p>Choose your challenge account and take the first step with a clear plan.</p></div>
           <a className="btn primary" href="#accounts">EXPLORE ACCOUNTS <span>↗</span></a>
         </section>
-        <div className="notice wrap"><b>Important risk and refund information:</b> Forex and leveraged trading involve substantial risk. Challenge accounts, funding and rewards are subject to the official terms and verification. The “100% Refundable” statement must be backed by a published refund policy that clearly explains eligibility, timing and exclusions. Do not accept customer payments until challenge rules, refund terms, payment processing, legal disclosures and provider integrations are finalized.</div>
+        <div className="notice wrap"><b>Important:</b> Fundingpays is an independent brand and is not affiliated with FundingPips. Challenge objectives shown here are based on a common 2-Step Standard structure and must be confirmed in Fundingpays’ own official rules before sale. Forex and leveraged trading involve substantial risk. The refund option, taxes, coupon redemption and payments are currently front-end previews until implemented and verified in the secure backend.</div>
       </main>
       <footer className="footer wrap">
         <Link className="footer-brand" href="/">FUNDING<span>PAYS</span></Link>
