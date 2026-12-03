@@ -1,8 +1,12 @@
 # Fundingpays Enterprise — Starter Project
 
-A full-stack foundation for a proprietary trading challenge business. It includes a Next.js website, customer registration/login, customer workspace, admin overview, PostgreSQL/Prisma schema, Razorpay order creation/signature verification, coupons/plans data models, and a signed MT5 provider webhook boundary.
+A full-stack foundation for the Fundingpays trading challenge website. It includes a Next.js website, customer registration/login, customer workspace, admin overview, PostgreSQL/Prisma schema, Razorpay order creation/signature verification, coupons/plans data models, and a signed MT5 provider webhook boundary.
 
 **This is a launch-ready code foundation, not a live prop firm.** Real payments, challenge sales, automated MT5 account provisioning, trading metrics, payouts and legal operation remain disabled until the operator configures and tests the required third-party services and policies.
+
+## Landing page refresh
+
+The homepage now uses the Fundingpays brand, the requested “YOUR SKILL. OUR CAPITAL.” hero copy, animated premium styling, account cards, How It Works, FAQ and a clear risk/refund notice. When no approved active plans exist in the database, it shows account-size preview cards with pricing marked as not yet announced; these are not purchasable offers.
 
 ## 1. Requirements
 
