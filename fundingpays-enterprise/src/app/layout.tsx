@@ -5,5 +5,5 @@ export const metadata: Metadata = {
   description: "Choose your Fundingpays trading challenge account, follow the trading objectives and show your discipline.",
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" data-theme="light"><body>{children}</body></html>;
 }

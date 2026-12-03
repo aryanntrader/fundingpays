@@ -66,11 +66,11 @@ export default async function Home() {
           <div className="wrap">
             <div className="section-heading">
               <div><p className="eyebrow">THE PROCESS</p><h2>How it <em>works.</em></h2></div>
-              <p>A two-phase evaluation designed around clear profit targets and risk limits.</p>
+              <p>A single-step evaluation with one clear profit target and transparent risk limits.</p>
             </div>
             <div className="steps-grid">
-              <article className="step-card"><span className="step-no">01</span><div className="step-icon">↗</div><h3>Choose your account</h3><p>Select your preferred simulated account size and review the two-phase objectives, limits and terms before purchase.</p><span className="step-line" /></article>
-              <article className="step-card"><span className="step-no">02</span><div className="step-icon">⌁</div><h3>Complete both phases</h3><p>Reach the 8% Phase 1 and 5% Phase 2 profit targets while respecting the daily and overall loss limits.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-no">01</span><div className="step-icon">↗</div><h3>Choose your account</h3><p>Select your preferred simulated account size and review the One-Step objectives, limits and terms before purchase.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-no">02</span><div className="step-icon">⌁</div><h3>Complete the One-Step challenge</h3><p>Reach the 10% profit target while respecting the 4% daily loss limit and 6% maximum overall loss.</p><span className="step-line" /></article>
               <article className="step-card"><span className="step-no">03</span><div className="step-icon">✳</div><h3>Pass the review</h3><p>After meeting the objectives, your results go through verification under the published Fundingpays rules.</p><span className="step-line" /></article>
             </div>
           </div>
@@ -82,7 +82,7 @@ export default async function Home() {
             <p>Review the important details before selecting a challenge.</p>
           </div>
           <div className="faq-grid">
-            <details className="faq-item" open><summary>How does the 2-Step Standard challenge work?<span>＋</span></summary><p>It has two evaluation phases. The displayed objectives are an 8% profit target in Phase 1 and 5% in Phase 2, with a 5% daily loss limit, 10% maximum overall loss and at least 3 trading days per phase.</p></details>
+            <details className="faq-item" open><summary>How does the One-Step challenge work?<span>＋</span></summary><p>The One-Step evaluation has one 10% profit target, a 4% daily loss limit, a 6% maximum overall loss and at least 3 trading days. These are proposed Fundingpays rules and must be finalized in the official terms before sales begin.</p></details>
             <details className="faq-item"><summary>Are these live trading accounts?<span>＋</span></summary><p>Challenge accounts are simulated evaluation accounts. Any later account allocation and reward arrangement must be described in the official Fundingpays terms.</p></details>
             <details className="faq-item"><summary>How do the coupon codes work?<span>＋</span></summary><p>FUND35 displays a 35% discount and FUND50 displays a 50% discount in the price calculator. Coupon validation and redemption must be connected to the secure checkout service before launch.</p></details>
             <details className="faq-item"><summary>What does Refund If Unsuccessful mean?<span>＋</span></summary><p>If offered, this option must be governed by a published refund policy explaining eligibility, evidence, claim deadlines, exclusions and processing time. The checkbox preview alone does not issue a refund.</p></details>
@@ -93,7 +93,7 @@ export default async function Home() {
           <div><p className="eyebrow">YOUR NEXT MOVE STARTS HERE</p><h2>Ready to prove <em>your edge?</em></h2><p>Choose your challenge account and take the first step with a clear plan.</p></div>
           <a className="btn primary" href="#accounts">EXPLORE ACCOUNTS <span>↗</span></a>
         </section>
-        <div className="notice wrap"><b>Important:</b> Fundingpays is an independent brand and is not affiliated with FundingPips. Challenge objectives shown here are based on a common 2-Step Standard structure and must be confirmed in Fundingpays’ own official rules before sale. Forex and leveraged trading involve substantial risk. The refund option, taxes, coupon redemption and payments are currently front-end previews until implemented and verified in the secure backend.</div>
+        <div className="notice wrap"><b>Important:</b> Fundingpays is an independent brand and is not affiliated with FundingPips. The One-Step objectives shown here are proposed Fundingpays rules and must be confirmed in Fundingpays’ own official rules before sale. Forex and leveraged trading involve substantial risk. The refund option, taxes, coupon redemption and payments are currently front-end previews until implemented and verified in the secure backend.</div>
       </main>
       <footer className="footer wrap">
         <Link className="footer-brand" href="/">FUNDING<span>PAYS</span></Link>
