@@ -174,3 +174,37 @@
 @media(max-width:900px){.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.floating-cash{left:70%;opacity:.62}}
 @media(max-width:560px){.steps-grid{grid-template-columns:1fr}.floating-cash{left:72%;top:57%;transform:translate(-50%,-50%) scale(.68);opacity:.25}.step-card{min-height:210px}.account-select{min-height:0}.card-proceed{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.cash-stack{animation:none!important}}
+
+
+/* Final refinement: visible full-viewport floating cash (header stays clear) */
+.site-shell{position:relative;isolation:isolate}
+.header{position:relative;z-index:20}
+.site-shell>main{position:relative;z-index:2}
+.site-shell>.footer{position:relative;z-index:2}
+.floating-cash{position:fixed!important;inset:78px 0 0!important;width:100vw!important;height:calc(100vh - 78px)!important;left:0!important;top:78px!important;transform:none!important;z-index:1!important;overflow:hidden;pointer-events:none;perspective:1200px;opacity:1!important}
+.cash-stack{opacity:.42;will-change:transform;backface-visibility:hidden}
+.cash-stack-one{left:8%;top:12%;animation:cashTravelOne 13s ease-in-out infinite!important}
+.cash-stack-two{left:72%;top:18%;animation:cashTravelTwo 15s ease-in-out infinite!important}
+.cash-stack-three{left:18%;top:66%;animation:cashTravelThree 14s ease-in-out infinite!important}
+.cash-stack-four{left:76%;top:68%;animation:cashTravelFour 16s ease-in-out infinite!important}
+@keyframes cashTravelOne{0%{transform:translate3d(0,0,0) rotate(-18deg)}25%{transform:translate3d(25vw,18vh,40px) rotate(85deg)}50%{transform:translate3d(55vw,42vh,0) rotate(190deg)}75%{transform:translate3d(24vw,58vh,30px) rotate(285deg)}100%{transform:translate3d(0,0,0) rotate(342deg)}}
+@keyframes cashTravelTwo{0%{transform:translate3d(0,0,0) rotate(15deg)}25%{transform:translate3d(-28vw,24vh,35px) rotate(110deg)}50%{transform:translate3d(-52vw,48vh,0) rotate(205deg)}75%{transform:translate3d(-20vw,22vh,25px) rotate(300deg)}100%{transform:translate3d(0,0,0) rotate(375deg)}}
+@keyframes cashTravelThree{0%{transform:translate3d(0,0,0) rotate(12deg)}25%{transform:translate3d(28vw,-38vh,25px) rotate(100deg)}50%{transform:translate3d(56vw,-50vh,0) rotate(190deg)}75%{transform:translate3d(35vw,-14vh,30px) rotate(280deg)}100%{transform:translate3d(0,0,0) rotate(372deg)}}
+@keyframes cashTravelFour{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.88)}25%{transform:translate3d(-34vw,-36vh,35px) rotate(80deg) scale(.96)}50%{transform:translate3d(-58vw,-48vh,0) rotate(175deg) scale(.88)}75%{transform:translate3d(-26vw,-12vh,25px) rotate(270deg) scale(.94)}100%{transform:translate3d(0,0,0) rotate(348deg) scale(.88)}}
+:root:not([data-theme="dark"]) .cash-stack{opacity:.28}
+:root[data-theme="dark"] .cash-stack{opacity:.48}
+/* Reduce excessive vertical whitespace between major sections */
+.hero{min-height:440px;padding-top:22px;padding-bottom:26px}
+.section{padding-top:48px;padding-bottom:42px}
+.how-section{margin-top:38px;padding:48px 0}
+.closing{margin-top:38px;margin-bottom:16px;padding:26px 30px}
+.notice{margin-top:16px;margin-bottom:18px;padding:13px 16px}
+.footer{min-height:64px}
+.challenge-builder{gap:16px}
+.account-grid{gap:13px}
+.checkout-panel{scroll-margin-top:95px}
+.card-proceed{cursor:pointer;border:0}
+.card-proceed:focus-visible,.account-choice:focus-visible{outline:3px solid #54a96a;outline-offset:4px}
+@media(max-width:900px){.floating-cash{inset:78px 0 0!important;height:calc(100vh - 78px)!important}.cash-stack{scale:.8}.section{padding-top:40px;padding-bottom:34px}}
+@media(max-width:560px){.hero{min-height:510px;padding-top:38px;padding-bottom:36px}.floating-cash{inset:112px 0 0!important;height:calc(100vh - 112px)!important}.cash-stack{scale:.62;opacity:.22}.section{padding-top:34px;padding-bottom:30px}.how-section{margin-top:28px;padding:36px 0}.closing{margin-top:28px;padding:22px}.notice{margin-top:12px;margin-bottom:14px}.footer{min-height:58px}}
+@media(prefers-reduced-motion:reduce){.cash-stack{animation:none!important}}

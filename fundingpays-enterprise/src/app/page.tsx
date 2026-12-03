@@ -18,6 +18,12 @@ export default async function Home() {
     <div className="site-shell">
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
+      <div className="floating-cash" aria-hidden="true">
+        <span className="cash-stack cash-stack-one"><b>$</b><i>100 USD</i></span>
+        <span className="cash-stack cash-stack-two"><b>$</b><i>100 USD</i></span>
+        <span className="cash-stack cash-stack-three"><b>$</b><i>100 USD</i></span>
+        <span className="cash-stack cash-stack-four"><b>$</b><i>100 USD</i></span>
+      </div>
       <Header />
       <main>
         <section className="hero wrap">
@@ -34,12 +40,6 @@ export default async function Home() {
               <span><i>✓</i> Transparent challenge objectives</span>
               <span><i>✓</i> Trader-focused experience</span>
             </div>
-          </div>
-          <div className="floating-cash" aria-hidden="true">
-            <span className="cash-stack cash-stack-one"><b>$</b><i>100 USD</i></span>
-            <span className="cash-stack cash-stack-two"><b>$</b><i>100 USD</i></span>
-            <span className="cash-stack cash-stack-three"><b>$</b><i>100 USD</i></span>
-            <span className="cash-stack cash-stack-four"><b>$</b><i>100 USD</i></span>
           </div>
         </section>
 
